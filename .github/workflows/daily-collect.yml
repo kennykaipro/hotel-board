@@ -90,11 +90,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin main
           git add -- data/hotels.json data/hotels.csv
           if git diff --cached --quiet; then
             echo "数据无变化"
           else
             git commit -m "chore: daily hotel collect $(TZ=Asia/Shanghai date +%Y-%m-%dT%H:%M:%S%z) [skip ci]"
           fi
+          git pull --rebase origin main
           git push
