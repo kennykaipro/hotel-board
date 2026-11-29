@@ -1,0 +1,100 @@
+name: 每日采集酒店项目数据
+
+on:
+  push:
+    branches: [main]
+    # 数据文件不再回触发工作流
+    paths-ignore:
+      - 'data/**'
+  schedule:
+    # 多个时段互为兜底，GitHub 定时任务可能延迟或漏跑；同日已采集会自动跳过
+    - cron: '0 16 * * *' # 北京时间 00:00
+    - cron: '0 20 * * *' # 北京时间 04:00
+    - cron: '0 0 * * *'  # 北京时间 08:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hotel-daily-collect-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: 今日已采集则跳过
+        id: fresh
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          today=$(TZ=Asia/Shanghai date +%F)
+          last=$(TZ=Asia/Shanghai git log -1 --format=%cd --date=format-local:%F -- data/hotels.json 2>/dev/null || true)
+          if [ "$last" = "$today" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "今日 $today 已采集，跳过重复运行"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "上次采集提交：$last，今日：$today，开始采集"
+          fi
+
+      - name: Setup Python
+        if: steps.fresh.outputs.skip != 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 采集酒店项目
+        if: steps.fresh.outputs.skip != 'true'
+        run: python collector/spider.py --config config/sites-config.json --out data/hotels.json --time 3m
+
+      - name: 同步 CSV 镜像
+        if: steps.fresh.outputs.skip != 'true'
+        run: |
+          python - <<'PY'
+          import csv, json
+          src = 'data/hotels.json'
+          dst = 'data/hotels.csv'
+          with open(src, encoding='utf-8') as f:
+              items = json.load(f)
+          with open(dst, encoding='utf-8-sig', newline='') as f:
+              header = next(csv.reader(f), [])
+          if not header:
+              header = list(items[0].keys()) if items else []
+          for it in items:
+              for k in it:
+                  if k not in header:
+                      header.append(k)
+          with open(dst, 'w', encoding='utf-8-sig', newline='') as f:
+              w = csv.DictWriter(f, fieldnames=header, extrasaction='ignore')
+              w.writeheader()
+              for it in items:
+                  row = {}
+                  for k in header:
+                      v = it.get(k, '')
+                      row[k] = json.dumps(v, ensure_ascii=False) if isinstance(v, (list, dict)) else v
+                  w.writerow(row)
+          print(f'CSV 已同步：{len(items)} 条')
+          PY
+
+      - name: Commit data
+        if: steps.fresh.outputs.skip != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
+          git add -- data/hotels.json data/hotels.csv
+          if git diff --cached --quiet; then
+            echo "数据无变化"
+          else
+            git commit -m "chore: daily hotel collect $(TZ=Asia/Shanghai date +%Y-%m-%dT%H:%M:%S%z) [skip ci]"
+          fi
+          git push
