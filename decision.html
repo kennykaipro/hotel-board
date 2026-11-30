@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>业主资金方 · 拍板核心人物分析 | NOW 信号 · 全国酒店项目情报官</title>
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+<style>
+:root{
+  --canvas:#f5f2ec;--surface:#ffffff;--surface-2:#efece4;
+  --ink:#1d2a29;--ink-2:#55625f;--ink-3:#8a9490;--line:#e2ddd2;
+  --brand:#123b3a;--brand-2:#1c5552;--brand-ink:#ffffff;
+  --accent:#b8892b;--accent-ink:#2a2008;
+  --ok:#2e7d5b;--warn:#b06a1f;--bad:#a8483a;--info:#35618f;
+  --radius:10px;--radius-sm:7px;
+  --shadow:0 1px 2px rgba(29,42,41,.06),0 8px 24px -18px rgba(29,42,41,.25);
+  --font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --focus:#0f7a70;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6}
+a{color:var(--brand-2);text-underline-offset:2px}
+a:focus-visible,button:focus-visible{outline:3px solid color-mix(in srgb,var(--focus) 45%,transparent);outline-offset:2px;border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.hidden{display:none!important}
+
+/* 顶栏 */
+.topbar{background:linear-gradient(120deg,var(--brand) 0%,var(--brand-2) 100%);color:var(--brand-ink);padding:clamp(18px,4vw,30px) clamp(16px,4vw,40px) 22px}
+.topbar-inner{max-width:1240px;margin:0 auto}
+.brand-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{width:44px;height:44px;flex:none;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+.brand h1{margin:0;font-size:clamp(19px,3vw,25px);line-height:1.25}
+.brand .sub{color:rgba(255,255,255,.78);font-size:13px;margin-top:2px}
+.back-link{color:rgba(255,255,255,.92);font-size:13px;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:var(--radius-sm);padding:7px 12px;display:inline-block}
+.back-link:hover{background:rgba(255,255,255,.12)}
+.meta-strip{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:rgba(255,255,255,.9);margin-top:16px;border-top:1px solid rgba(255,255,255,.16);padding-top:12px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,28px) clamp(16px,4vw,40px) 48px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.section-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:28px 0 14px}
+.section-title h2{margin:0;font-size:18px}
+.section-title .hint{font-size:12.5px;color:var(--ink-3)}
+
+/* 概览表格 */
+.overview-wrap{overflow-x:auto}
+table.ov{width:100%;border-collapse:collapse;font-size:13px;min-width:880px}
+table.ov th,table.ov td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.ov thead th{background:var(--surface-2);font-weight:700;color:var(--ink);white-space:nowrap}
+table.ov tr:last-child td{border-bottom:none}
+table.ov .pname{font-weight:700;min-width:150px}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap;vertical-align:1px}
+.tag-gov{background:#e7eef4;color:var(--info)}
+.tag-own{background:#e9f3ec;color:var(--ok)}
+.tag-contact{background:#faf1e3;color:var(--warn)}
+.tag-key{background:#f4e9e7;color:var(--bad)}
+
+/* 项目区块 */
+.proj-block{margin-top:16px}
+.proj-head{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.proj-head h2{margin:0;font-size:17px}
+.proj-head .loc{font-size:12.5px;color:var(--ink-3);margin-top:3px}
+.proj-body{padding:16px 18px;display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+.proj-body .col{min-width:0}
+.col-h{font-size:13.5px;font-weight:800;color:var(--brand-2);margin:0 0 10px;display:flex;align-items:center;gap:7px}
+
+/* 股权链 */
+.chain{display:flex;flex-direction:column;gap:0}
+.chain-node{display:flex;align-items:flex-start;gap:10px;padding:9px 11px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm)}
+.chain-node .cn-name{font-weight:700;font-size:13px}
+.chain-node .cn-sub{font-size:12px;color:var(--ink-3);margin-top:1px}
+.chain-node .cn-pct{font-weight:800;color:var(--accent);font-size:12px;white-space:nowrap}
+.chain-arrow{text-align:center;color:var(--ink-3);font-size:12px;padding:1px 0;line-height:1.4}
+.chain-arrow::before{content:"▼";display:block;font-size:10px}
+.chain-note{font-size:12px;color:var(--ink-2);background:#f4f1e9;border-left:3px solid var(--accent);padding:7px 10px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin-top:10px}
+
+/* 人物卡 */
+.person-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.person-card{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 13px;display:flex;flex-direction:column;gap:5px}
+.person-card .pc-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.person-card .pc-name{font-weight:800;font-size:14.5px}
+.person-card .pc-role{font-size:12px;color:var(--ink-2)}
+.person-card .pc-org{font-size:12px;color:var(--ink-3)}
+.person-card .pc-contact{font-size:12.5px;color:var(--brand-2);font-family:var(--mono)}
+.person-card .pc-note{font-size:12px;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:6px;margin-top:2px}
+.contact-empty{color:var(--ink-3);font-style:italic}
+
+/* 分析 */
+.analysis{background:#eef4f3;border-left:3px solid var(--brand-2);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:12px 14px;margin-top:14px}
+.analysis h4{margin:0 0 6px;font-size:13.5px;color:var(--brand-2)}
+.analysis p{margin:0 0 8px;font-size:13px;color:var(--ink-2)}
+.analysis p:last-child{margin-bottom:0}
+.analysis ul{margin:4px 0 0;padding-left:18px}
+.analysis li{font-size:13px;color:var(--ink-2);margin:3px 0}
+.howto{background:#faf6ec;border:1px solid #ead9b8;border-radius:var(--radius-sm);padding:10px 13px;margin-top:14px}
+.howto h4{margin:0 0 6px;font-size:13px;color:var(--warn)}
+.howto p{margin:0;font-size:12.5px;color:var(--ink-2)}
+
+/* 来源 */
+.src-list{font-size:12.5px;color:var(--ink-2)}
+.src-list li{margin:5px 0}
+.src-list a{word-break:break-all}
+.disclaimer{font-size:12.5px;color:var(--ink-3);background:var(--surface-2);border:1px dashed var(--line);border-radius:var(--radius-sm);padding:11px 14px;margin-top:14px}
+
+footer{margin-top:36px;border-top:1px solid var(--line);padding:18px clamp(16px,4vw,40px) 30px;color:var(--ink-3);font-size:12.5px;max-width:1240px;margin-left:auto;margin-right:auto}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:6px}
+
+@media (max-width:820px){
+  .proj-body{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .proj-head{flex-direction:column}
+}
+@media print{
+  .topbar{background:var(--brand);color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .proj-block,.person-card{break-inside:avoid}
+  .back-link{display:none}
+  table.ov{min-width:0}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">NOW</div>
+        <div>
+          <h1>业主资金方 · 拍板核心人物分析</h1>
+          <div class="sub">3 个重点盯标项目的资金方 / 股权链 / 决策层核心人物与公开联系方式 · 数据截至 2026-11-30</div>
+        </div>
+      </div>
+      <a class="back-link" href="now.html">← 返回盯标页</a>
+    </div>
+    <div class="meta-strip">
+      <span>覆盖项目：<b>3</b> 个</span>
+      <span>信息来源：工商公示 / 上市公司公告 / 公开报道</span>
+      <span>更新：<b>2026-11-30</b></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 概览 -->
+  <div class="section-title">
+    <h2>一图看懂：谁出钱、谁拍板</h2>
+    <span class="hint">业主性质 / 资金方 / 拍板人 / 可获取的公开联系方式</span>
+  </div>
+  <section class="panel overview-wrap">
+    <table class="ov">
+      <thead>
+        <tr>
+          <th>项目</th>
+          <th>业主 / 招标人</th>
+          <th>资金方与实控人</th>
+          <th>拍板核心人物</th>
+          <th>公开联系方式</th>
+          <th>工程阶段</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="pname">深圳华发冰雪世界 JW 万豪</td>
+          <td>深圳融华置地投资有限公司 <span class="tag tag-gov">国资系</span></td>
+          <td>珠海市国资委（93.48% 穿透）；华发股份 600325.SH 提供资金</td>
+          <td><b>黄远超</b>（融华置地法人 / 华发深圳副总经理 / 项目负责人）</td>
+          <td>公司 0755-82546216；招采经办 周俊飞 <b>18620189365</b></td>
+          <td>机电收尾 + 开业保障</td>
+        </tr>
+        <tr>
+          <td class="pname">西安华尔道夫</td>
+          <td>西安科拓置业（万众集团） <span class="tag tag-own">民营</span></td>
+          <td>李五亮（持股 82.15%，民营自筹）</td>
+          <td><b>李五亮</b>（万众集团董事长兼总裁、实控人，亲自把关）</td>
+          <td>集团 029-81133229</td>
+          <td>主体封顶，装修分包进场</td>
+        </tr>
+        <tr>
+          <td class="pname">重庆文华东方</td>
+          <td>重庆渝中文旅发展集团 <span class="tag tag-gov">国资</span></td>
+          <td>渝中区国资委 100%；载体新华中心由重庆新华出版集团主导开发</td>
+          <td><b>袁涛</b>（渝中文旅董事长）；<b>李斌</b>（新华出版董事长）</td>
+          <td>渝中文旅 023-63921228；新华出版 15808016970</td>
+          <td>品牌落位 + 可研</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 深圳 -->
+  <section class="panel proj-block" id="sz">
+    <div class="proj-head">
+      <div>
+        <h2>① 深圳华发冰雪世界 JW 万豪酒店 <span class="tag tag-gov">国资系</span></h2>
+        <div class="loc">深圳宝安会展新城 · 冰雪世界 KF02-07 地块</div>
+      </div>
+    </div>
+    <div class="proj-body">
+      <div class="col">
+        <h3 class="col-h">🏛 业主与资金方</h3>
+        <div class="chain">
+          <div class="chain-node"><div><div class="cn-name">珠海市人民政府国有资产监督管理委员会</div><div class="cn-sub">实际控制人 · 穿透持股 93.48%</div></div></div>
+          <div class="chain-arrow"></div>
+          <div class="chain-node"><div><div class="cn-name">珠海华发集团 → 华发股份（600325.SH）</div><div class="cn-sub">上市平台，提供股东借款 63.55 亿</div></div></div>
+          <div class="chain-arrow"></div>
+          <div class="chain-node"><div><div class="cn-name">珠海华发房地产开发 70% + 广州华阳房地产 30%</div><div class="cn-sub">均为华发系</div></div></div>
+          <div class="chain-arrow"></div>
+          <div class="chain-node"><div><div class="cn-name">深圳融华置地投资有限公司</div><div class="cn-sub">项目公司 · 注册资本 70 亿（2020-11 成立）· 电话 0755-82546216</div></div></div>
+        </div>
+        <div class="chain-note">⚠️ 历史股东：融创文旅原持 51%，2023 年以 35.82 亿转让给华发并退出；2025-11 回购权到期后双方各索赔约 4.8 亿（广州仲裁委仲裁中）——目前与融创无股权关系，不影响项目推进。</div>
+      </div>
+      <div class="col">
+        <h3 class="col-h">👤 拍板核心人物</h3>
+        <div class="person-grid">
+          <div class="person-card">
+            <div class="pc-top"><span class="pc-name">黄远超</span><span class="tag tag-key">拍板</span></div>
+            <div class="pc-role">法定代表人 / 经理</div>
+            <div class="pc-org">深圳融华置地投资有限公司</div>
+            <div class="pc-note">华发股份深圳公司副总经理、冰雪世界项目负责人——项目投资与重大决策第一责任人</div>
+          </div>
+          <div class="person-card">
+            <div class="pc-top"><span class="pc-name">李鸣镝</span><span class="tag tag-key">关键</span></div>
+            <div class="pc-role">法定代表人 / 总经理</div>
+            <div class="pc-org">深圳华发冰雪管理有限公司（商业经营公司）</div>
+            <div class="pc-note">冰雪世界商业经营负责人，酒店筹备涉及经营需求决策</div>
+          </div>
+          <div class="person-card">
+            <div class="pc-top"><span class="pc-name">雷鹏</span><span class="tag tag-key">关键</span></div>
+            <div class="pc-role">法定代表人</div>
+            <div class="pc-org">深圳华发冰雪酒店有限公司</div>
+            <div class="pc-contact">0755-82546216</div>
+            <div class="pc-note">酒店项目公司负责人——酒店本体筹备的直接对接人</div>
+          </div>
+          <div class="person-card">
+            <div class="pc-top"><span class="pc-name">尤号</span><span class="tag">关键</span></div>
+            <div class="pc-role">法定代表人</div>
+            <div class="pc-org">深圳前海冰雪场馆管理有限公司</div>
+            <div class="pc-note">场馆公司（注册资本 32.98 亿，2026-08 成立）</div>
+          </div>
+          <div class="person-card">
+            <div class="pc-top"><span class="pc-name">周俊飞</span><span class="tag tag-contact">经办</span></div>
+            <div class="pc-role">招标经办</div>
+            <div class="pc-org">深圳融华置地（华润守正平台）</div>
+            <div class="pc-contact">18620189365</div>
+            <div class="pc-note">招采经办联系人，可直接电话对接标讯</div>
+          </div>
+          <div class="person-card">
+            <div class="pc-top"><span class="pc-name">曲洪涛</span><span class="tag">运营</span></div>
+            <div class="pc-role">总经理</div>
+            <div class="pc-org">深圳华发冰雪热雪奇迹</div>
+            <div class="pc-note">雪场运营负责人（运营侧参考）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="proj-body" style="padding-top:0">
+      <div class="col">
+        <div class="analysis">
+          <h4>决策链分析</h4>
+          <p><b>资金方：</b>华发股份（600325.SH）母公司体系——国资背景、资金充裕，项目总投 296.56 亿，属华发重仓文旅项目，酒店部分为配套中的开业保障重点。</p>
+          <p><b>拍板逻辑：</b>酒店本体决策在融华置地（法人黄远超），商业/经营配套决策在华发冰雪管理（李鸣镝），酒店筹备执行在酒店公司（雷鹏）。招采走华润守正平台（经办周俊飞）。</p>
+          <p><b>阶段判断：</b>机电收尾 + 开业保障，AV / 音视频 / 开业保障类标项仍在滚动发包——是当前 3 个项目中投标窗口最近的。</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="howto">
+          <h4>🎯 切入建议</h4>
+          <p>1) 直接电话招采经办周俊飞（18620189365）确认滚动发包标项；2) 守正平台注册 + 诚信入库后订阅「华发冰雪世界 / JW万豪」关键词；3) 对接酒店公司雷鹏与商业公司李鸣镝，争取品牌方认可供应商名录（万豪 MBE）资格。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 西安 -->
+  <section class="panel proj-block" id="xa">
+    <div class="proj-head">
+      <div>
+        <h2>② 西安华尔道夫酒店 <span class="tag tag-own">民营</span></h2>
+        <div class="loc">西安曲江新区 · 曲江云松间 9 号楼（主楼 51 层，34-47 层客房）</div>
+      </div>
+    </div>
+    <div class="proj-body">
+      <div class="col">
+        <h3 class="col-h">🏛 业主与资金方</h3>
+        <div class="chain">
+          <div class="chain-node"><div><div class="cn-name">李五亮（82.15%）+ 高磊（17.85%）</div><div class="cn-sub">自然人股东 · 民营自筹</div></div></div>
+          <div class="chain-arrow"></div>
+          <div class="chain-node"><div><div class="cn-name">陕西万众控股集团有限公司</div><div class="cn-sub">集团电话 029-81133229 · 2014 年李五亮为陕西首善</div></div></div>
+          <div class="chain-arrow"></div>
+          <div class="chain-node"><div><div class="cn-name">西安科拓置业有限公司</div><div class="cn-sub">项目公司（曲江云松间）· 投资 39.5 亿</div></div></div>
+        </div>
+        <div class="chain-note">🏨 万众集团酒店矩阵：西安 W 酒店（2018 开业）、华尔道夫（211 间，2027 目标）、四季（253 间，2028 目标）、文华东方（西安，2029 目标）、瑰丽、敦煌丽思卡尔顿隐世——民营业主中罕见的顶奢酒店系列布局。</div>
+      </div>
+      <div class="col">
+        <h3 class="col-h">👤 拍板核心人物</h3>
+        <div class="person-grid">
+          <div class="person-card">
+            <div class="pc-top"><span class="pc-name">李五亮</span><span class="tag tag-key">最终拍板</span></div>
+            <div class="pc-role">董事长兼总裁 / 实控人（82.15%）</div>
+            <div class="pc-org">陕西万众控股集团</div>
+            <div class="pc-contact">029-81133229</div>
+            <div class="pc-note">亲自把控项目选址、选材、施工细节——所有重大决策（含分包/供应商入围）的最终拍板人；陕西渭南潼关人，作风低调</div>
+          </div>
+          <div class="person-card">
+            <div class="pc-top"><span class="pc-name">周黎</span><span class="tag tag-key">关键</span></div>
+            <div class="pc-role">执行总裁</div>
+            <div class="pc-org">陕西万众控股集团</div>
+            <div class="pc-note">集团经营执行负责人，日常项目管理对接层</div>
+          </div>
+          <div class="person-card">
+            <div class="pc-top"><span class="pc-name">高磊</span><span class="tag">关键</span></div>
+            <div class="pc-role">副总裁 / 监事（17.85%）</div>
+            <div class="pc-org">陕西万众控股集团</div>
+            <div class="pc-note">二股东，参与重大决策</div>
+          </div>
+          <div class="person-card">
+            <div class="pc-top"><span class="pc-name">董选耐</span><span class="tag">参考</span></div>
+            <div class="pc-role">财务负责人</div>
+            <div class="pc-org">陕西万众控股集团</div>
+            <div class="pc-note">资金 / 付款口</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="proj-body" style="padding-top:0">
+      <div class="col">
+        <div class="analysis">
+          <h4>决策链分析</h4>
+          <p><b>资金方：</b>纯民营自筹，李五亮个人对集团全盘资金负责；集团同时在建华尔道夫 / 四季 / 文华东方三个顶奢项目，资金压力大，供应商应更看重长期合作与品质履约能力。</p>
+          <p><b>拍板逻辑：</b>李五亮"亲自把控选材与施工细节"——分包/供应商决策高度集中在老板本人，前端入口是执行总裁周黎；集团酒店条线由专业团队配合品牌方（希尔顿）推进。</p>
+          <p><b>阶段判断：</b>主体已封顶、装修分包 2026-03 已进场，机电 / 弱电 / AV 分包窗口正在打开；原计划 2025 末-2026 初开业已延期，当前以 2027 为目标。</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="howto">
+          <h4>🎯 切入建议</h4>
+          <p>1) 同步联系总包陕建一建做分包入围（装修分包已进场，机电/AV 分包在途）；2) 通过设计院（华东院西安分公司 / Yabu Pushelberg 室内）早期送样；3) 涉及集团级大单可尝试经集团电话（029-81133229）对接酒店条线转执行总裁周黎；4) 希尔顿认可供应商名录 + 品质履约案例是民营老板最看重的两个要素。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 重庆 -->
+  <section class="panel proj-block" id="cq">
+    <div class="proj-head">
+      <div>
+        <h2>③ 重庆文华东方酒店 <span class="tag tag-gov">国资</span></h2>
+        <div class="loc">重庆渝中区解放碑 · 新华中心（300 米 / 53 层，43-62 层）</div>
+      </div>
+    </div>
+    <div class="proj-body">
+      <div class="col">
+        <h3 class="col-h">🏛 业主与资金方</h3>
+        <div class="chain">
+          <div class="chain-node"><div><div class="cn-name">重庆市渝中区国有资产监督管理委员会</div><div class="cn-sub">100% 国有独资</div></div></div>
+          <div class="chain-arrow"></div>
+          <div class="chain-node"><div><div class="cn-name">重庆渝中文旅发展集团（招标人）</div><div class="cn-sub">注册资本 10 亿（2024-01 成立）· 电话 023-63921228</div></div></div>
+          <div class="chain-arrow"></div>
+          <div class="chain-node"><div><div class="cn-name">新华中心：重庆新华出版集团（主导开发）</div><div class="cn-sub">重庆市国有文化资产经营管理公司 100% 持股 · 华润万象生活操盘裙楼商业 8.4 万㎡</div></div></div>
+        </div>
+        <div class="chain-note">🖊 签约进展（2026-11-18）：文华东方酒店集团与渝中区政府、中国融通房地产集团完成三方签约，正式落户新华中心 43-62 层；总投资约 5.4 亿，酒店建面 3.8 万㎡（含停车场）。</div>
+      </div>
+      <div class="col">
+        <h3 class="col-h">👤 拍板核心人物</h3>
+        <div class="person-grid">
+          <div class="person-card">
+            <div class="pc-top"><span class="pc-name">袁涛</span><span class="tag tag-key">拍板</span></div>
+            <div class="pc-role">党委书记 / 董事长</div>
+            <div class="pc-org">重庆渝中文旅发展集团（招标人）</div>
+            <div class="pc-contact">023-63921228</div>
+            <div class="pc-note">招标人决策层第一人，集团全链条文旅运营</div>
+          </div>
+          <div class="person-card">
+            <div class="pc-top"><span class="pc-name">朱健</span><span class="tag tag-key">关键</span></div>
+            <div class="pc-role">党委副书记 / 总经理</div>
+            <div class="pc-org">重庆渝中文旅发展集团</div>
+            <div class="pc-note">经营执行负责人，项目落地推进口</div>
+          </div>
+          <div class="person-card">
+            <div class="pc-top"><span class="pc-name">李斌</span><span class="tag tag-key">拍板</span></div>
+            <div class="pc-role">党委书记 / 董事长</div>
+            <div class="pc-org">重庆新华出版集团（新华中心主导开发方）</div>
+            <div class="pc-contact">15808016970</div>
+            <div class="pc-note">项目载体新华中心的开发决策人；集团党委书记、董事长</div>
+          </div>
+          <div class="person-card">
+            <div class="pc-top"><span class="pc-name">柯苇</span><span class="tag">关键</span></div>
+            <div class="pc-role">副董事长</div>
+            <div class="pc-org">重庆渝中文旅发展集团</div>
+            <div class="pc-note"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="proj-body" style="padding-top:0">
+      <div class="col">
+        <div class="analysis">
+          <h4>决策链分析</h4>
+          <p><b>资金方：</b>渝中区国资委 100% 控股的区属国企 + 新华出版集团（市属文化国企）+ 中国融通房地产集团（央企）三方参与——国资主导、资金确定性高。</p>
+          <p><b>拍板逻辑：</b>招采决策在渝中文旅（袁涛 / 朱健）；项目载体与开发在重庆新华出版集团（李斌）；品牌方文华东方负责运营标准。招标流程最规范（全过程咨询已定标，华美顾问 618 万）。</p>
+          <p><b>阶段判断：</b>品牌落位 + 可研阶段，设计尚未发标——AV / 弱电技术方案将在设计深化期定案，投标窗口在施工图完成后（远期），但技术对接窗口现在就可打开。</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="howto">
+          <h4>🎯 切入建议</h4>
+          <p>1) 通过全过程咨询顾问华美顾问 / 招标代理重庆天骄提前建立联系；2) 盯重庆市公共资源交易网（cqggzy.com）与网上中介超市（zjcs.cqggzy.com）；3) 在设计定案期对接 Aedas（综合体设计）与后续酒店设计方，锁定 AV / 弱电点位；4) 渝中文旅电话 023-63921228 可作商务线索入口。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 方法说明 -->
+  <div class="section-title">
+    <h2>人物抓取方法</h2>
+    <span class="hint">怎么找到的 / 可信度说明</span>
+  </div>
+  <section class="panel" style="padding:16px 18px">
+    <div class="analysis" style="margin-top:0">
+      <h4>🔍 方法路径</h4>
+      <ul>
+        <li><b>股权穿透：</b>企查查 / 启信宝 / 天眼查公开工商信息，逐层穿透至实际控制人与最终受益人；</li>
+        <li><b>资金方确认：</b>上市公司公告（华发股份 600325.SH 收购与借款公告）、公开签约报道；</li>
+        <li><b>拍板人确认：</b>工商任职 + 公开报道（职务 / 项目负责人表述 + 经营行为佐证，如李五亮"亲自把控细节"）；</li>
+        <li><b>联系方式：</b>仅收录公开渠道可查信息——工商登记电话、招标公告经办人电话、官网 / 平台公示；未公开的联系方式不猜测、不编造。</li>
+      </ul>
+    </div>
+    <div class="disclaimer">
+      ⚠️ 人物职务、股权与联系方式来自工商公示 / 上市公司公告 / 公开报道等公开信息，更新于 2026-11-30，可能与最新工商状态存在时滞；联系方式请以实际接通 / 官方最新公示为准。本页为商业情报参考，不构成任何投资或交易建议。
+    </div>
+  </section>
+
+  <!-- 来源 -->
+  <div class="section-title">
+    <h2>信息来源</h2>
+    <span class="hint">公开资料链接</span>
+  </div>
+  <section class="panel" style="padding:14px 18px">
+    <ul class="src-list">
+      <li>深圳融华置地工商信息（企查查）：<a href="https://m.qcc.com/firm/c28dd160a9d514d8d1eaa165e1eeed9e.html" target="_blank" rel="noopener">https://m.qcc.com/firm/c28dd160a9d514d8d1eaa165e1eeed9e.html</a></li>
+      <li>深圳华发冰雪酒店有限公司工商信息（企查查）：<a href="https://m.qcc.com/firm/214b29b9494ff147907c448878fe805e.html" target="_blank" rel="noopener">https://m.qcc.com/firm/214b29b9494ff147907c448878fe805e.html</a></li>
+      <li>融华置地选房规则公示（含联系电话 0755-85286888）：<a href="https://www.cnhuafas.com/upload/img/2023-12-27/aa812178-1a47-4c03-b8ed-6e5bf1336615.pdf" target="_blank" rel="noopener">华发集团官网 PDF</a></li>
+      <li>陕西万众控股集团工商信息（启信宝）：<a href="https://www.qixin.com/company/cb9b94ab-39fa-406f-8c76-ece7d7fc1bc7" target="_blank" rel="noopener">https://www.qixin.com/company/cb9b94ab-39fa-406f-8c76-ece7d7fc1bc7</a></li>
+      <li>陕西万众控股集团工商信息（企查查）：<a href="https://m.qcc.com/firm/0ce5c91d8bf85671ccbc62f45bf9d267.html" target="_blank" rel="noopener">https://m.qcc.com/firm/0ce5c91d8bf85671ccbc62f45bf9d267.html</a></li>
+      <li>万众集团官网（品牌与项目信息）：<a href="https://www.vanzhong.com/" target="_blank" rel="noopener">https://www.vanzhong.com/</a></li>
+      <li>陕西最豪高奢酒店业主，在敦煌投了我国第二家隐世（钛媒体 / 酒管财经，2025-12）：<a href="http://m.toutiao.com/group/7587624251709850154/" target="_blank" rel="noopener">报道链接</a></li>
+      <li>四年过去了，西安还没等来四季、瑰丽、华尔道夫（新浪财经 / 酒管财经，2026-06）：<a href="https://finance.sina.com.cn/jjxw/2026-06-30/doc-inifehiw1654035.shtml" target="_blank" rel="noopener">报道链接</a></li>
+      <li>重庆渝中文旅发展集团工商信息（企查查）：<a href="https://m.qcc.com/firm/6291f399da306ab77328a42ac844ab42.html" target="_blank" rel="noopener">https://m.qcc.com/firm/6291f399da306ab77328a42ac844ab42.html</a></li>
+      <li>重庆渝中文旅发展集团工商信息（启信宝）：<a href="https://www.qixin.com/company/02756773-dcfd-4d10-92c6-f62f12180742" target="_blank" rel="noopener">https://www.qixin.com/company/02756773-dcfd-4d10-92c6-f62f12180742</a></li>
+      <li>区文旅发展集团 2026 年工作务虚会（重庆渝中区政府网，2026-07）：<a href="https://www.cqyz.gov.cn/bm_229/qgzw/zwxx_97154/dt/202607/t20260706_15799783.html" target="_blank" rel="noopener">政府网报道</a></li>
+      <li>文华东方酒店签约入驻重庆解放碑新华中心（新浪财经 / 观点地产网，2026-11-19）：<a href="https://finance.sina.com.cn/stock/estate/integration/2026-11-19/doc-inizfqem1126809.shtml" target="_blank" rel="noopener">报道链接</a></li>
+      <li>文华东方落子重庆，进驻解放碑新华中心（睿思网，2026-11-19）：<a href="https://reitse.cn/mobile/observe/article?category1=999&category2=105&id=78776&industry=1" target="_blank" rel="noopener">报道链接</a></li>
+      <li>"四企"联动助力渝中打造现代服务业高质量发展主引擎（重庆市国资委，2026-04-30）：<a href="https://gzw.cq.gov.cn/sy_191/bmdt/202604/t20260430_15650480_wap.html" target="_blank" rel="noopener">政府网报道</a></li>
+      <li>重庆新华出版集团主要人员（企查查）：<a href="https://www.qcc.com/cmainmember/12fb1f9943a8fb0bc09cdcfd981b3ace" target="_blank" rel="noopener">https://www.qcc.com/cmainmember/12fb1f9943a8fb0bc09cdcfd981b3ace</a></li>
+      <li>服务业高质量发展大会助力渝中服务业两千亿元目标（新华网客户端，2026-11-18）：<a href="http://my-h5news.app.xinhuanet.com/h5/article.html?articleId=20261118f7706b67baa94bcb8eeda6310cd787ff" target="_blank" rel="noopener">新华网报道</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="disclaimer">⚠️ 本页数据由自动化脚本 + 人工核实整理，来自工商公示、上市公司公告与公开报道，仅供商业情报参考，以官方最新公示为准。</div>
+  <div class="foot-links">
+    <span>全国酒店项目情报官 · 业主资金方/核心人物分析</span>
+    <span>数据：data/now_tracking.json</span>
+    <span>页面：decision.html</span>
+  </div>
+</footer>
+
+</body>
+</html>
