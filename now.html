@@ -109,6 +109,16 @@ a:focus-visible,button:focus-visible{outline:3px solid color-mix(in srgb,var(--f
 .method-card .m-t{font-weight:700;font-size:13.5px;margin:2px 0 4px}
 .method-card .m-d{font-size:12.5px;color:var(--ink-2)}
 
+/* 业主资金方 / 核心人物 */
+.of-item{font-size:12.5px;color:var(--ink);display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline;padding:3px 0}
+.of-item .role{color:var(--ink-3);white-space:nowrap}
+.pp-item{display:flex;flex-wrap:wrap;gap:3px 8px;align-items:baseline;padding:7px 9px;margin:6px 0;background:var(--surface-2);border-radius:var(--radius-sm);border:1px solid var(--line)}
+.pp-item .pp-name{font-weight:700;font-size:13px}
+.pp-item .pp-role{font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+.pp-item .pp-contact{font-size:12px;font-weight:600;color:var(--brand-2);font-family:var(--mono)}
+.pp-item .pp-weight{font-size:11px;font-weight:600;color:var(--warn);background:#faf1e3;border:1px solid #ead9b8;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.pp-item .pp-note{font-size:12px;color:var(--ink-2);flex-basis:100%}
+
 /* 状态条 */
 .loading{padding:40px 18px;text-align:center;color:var(--ink-3)}
 .error{padding:26px 18px;text-align:center;color:var(--bad);font-size:13.5px}
@@ -136,10 +146,13 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding:18px clamp(16px,
         <div class="brand-mark" aria-hidden="true">NOW</div>
         <div>
           <h1>NOW 信号 · 酒店项目周更盯标</h1>
-          <div class="sub">3 个重点在建/筹建项目 · 每周自动搜索招投标 / 工程进展 / 新闻动态 · 含总包与投标机会</div>
+          <div class="sub">3 个重点在建/筹建项目 · 每周自动搜索招投标 / 工程进展 / 新闻动态 · 含总包、投标机会与业主资金方/核心人物</div>
         </div>
       </div>
-      <a class="back-link" href="index.html">← 返回项目总库</a>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <a class="back-link" href="decision.html">🏛 业主资金方·核心人物分析</a>
+        <a class="back-link" href="index.html">← 返回项目总库</a>
+      </div>
     </div>
     <div class="meta-strip">
       <span><span class="status-dot" id="live-dot"></span><span id="live-text">加载中…</span></span>
@@ -157,7 +170,7 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding:18px clamp(16px,
     <!-- 项目卡片 -->
     <div class="section-title">
       <h2>盯标项目</h2>
-      <span class="hint">总包 / 投标机会 / 参与方式见各项目卡片</span>
+      <span class="hint">总包 / 投标机会 / 业主资金方与拍板核心人物见各项目卡片 · <a href="decision.html">查看完整决策链分析 →</a></span>
     </div>
     <div class="card-grid" id="card-grid"></div>
 
@@ -303,6 +316,26 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding:18px clamp(16px,
         bidHtml += '<div class="bid-guide">💡 参与方式：' + esc(p.bid_guide) + '</div>';
       }
 
+      /* 业主资金方 / 拍板核心人物 */
+      var of = p.owner_finance;
+      var peopleHtml = '';
+      var kps = p.key_people || [];
+      if(kps.length){
+        peopleHtml += '<div class="proj-bid"><span class="bid-hd">👤 业主资金方 / 拍板核心人物</span>';
+        if(of){
+          peopleHtml += '<div class="of-item"><span class="role">资金方：</span><span>' + esc(of.ultimate_controller || '') + '</span></div>';
+          peopleHtml += '<div class="of-item"><span class="role">穿透：</span><span>' + esc(of.chain || '') + '</span></div>';
+        }
+        peopleHtml += kps.map(function(k){
+          return '<div class="pp-item"><span class="pp-name">' + esc(k.name) + '</span>'
+            + '<span class="pp-role">' + esc(k.role) + '</span>'
+            + (k.contact ? '<span class="pp-contact">' + esc(k.contact) + '</span>' : '')
+            + (k.weight ? '<span class="pp-weight">' + esc(k.weight) + '</span>' : '')
+            + (k.note ? '<span class="pp-note">' + esc(k.note) + '</span>' : '') + '</div>';
+        }).join('');
+        peopleHtml += '</div>';
+      }
+
       return '<article class="proj-card">'
         + '<div class="proj-head"><h3>' + esc(p.name) + '</h3>'
         + '<span class="proj-head-actions">' + badge
@@ -310,6 +343,7 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding:18px clamp(16px,
         + '</div>'
         + '<dl class="proj-meta">' + meta + '</dl>'
         + bidHtml
+        + peopleHtml
         + '<div class="proj-latest"><b>最新动态：</b>' + latestHtml + '</div>'
         + '</article>';
     }).join('');
