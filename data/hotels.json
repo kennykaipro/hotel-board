@@ -9795,5 +9795,140 @@
     "publish_date": "",
     "title": "希尔顿富国岛签约四家酒店",
     "detail_url": "https://www.meadin.com/jd/304801.html"
+  },
+  {
+    "id": "",
+    "name": "AC欧轩酒店首秀江城 武汉汉口AC欧轩酒店正式揭幕 2026-12-01 AC欧轩酒店首度落地武汉。 酒管热点",
+    "name_en": "",
+    "brand": "行业媒体",
+    "group": "行业媒体",
+    "stage": "已开业",
+    "tier": "",
+    "chain_type": "",
+    "province": "",
+    "city": "武汉",
+    "district": "",
+    "address": "",
+    "rooms": null,
+    "investment_yi": null,
+    "building_area_wan": null,
+    "owner": "",
+    "operator": "",
+    "management_mode": "",
+    "expected_open": "",
+    "actual_open": "",
+    "milestones": [],
+    "tags": [
+      "采集"
+    ],
+    "sources": [
+      {
+        "title": "AC欧轩酒店首秀江城 武汉汉口AC欧轩酒店正式揭幕 2026-12-01 AC欧轩酒店首度落地武汉。 酒管热点",
+        "url": "http://www.chmfe.com/sys-nd/6944.html",
+        "publish_date": "",
+        "type": "media",
+        "authority": 1
+      }
+    ],
+    "credibility": null,
+    "lead_score": null,
+    "status": "待核实",
+    "remark": "来源：酒管财经",
+    "created_at": "2026-12-01T14:27:00+08:00",
+    "updated_at": "2026-12-01T14:27:00+08:00",
+    "version": 1,
+    "publish_date": "",
+    "title": "AC欧轩酒店首秀江城 武汉汉口AC欧轩酒店正式揭幕 2026-12-01 AC欧轩酒店首度落地武汉。 酒管热点",
+    "detail_url": "http://www.chmfe.com/sys-nd/6944.html"
+  },
+  {
+    "id": "",
+    "name": "海宁长安开元名都酒店开业",
+    "name_en": "",
+    "brand": "行业媒体",
+    "group": "行业媒体",
+    "stage": "已开业",
+    "tier": "",
+    "chain_type": "",
+    "province": "",
+    "city": "",
+    "district": "",
+    "address": "",
+    "rooms": null,
+    "investment_yi": null,
+    "building_area_wan": null,
+    "owner": "",
+    "operator": "",
+    "management_mode": "",
+    "expected_open": "",
+    "actual_open": "",
+    "milestones": [],
+    "tags": [
+      "采集"
+    ],
+    "sources": [
+      {
+        "title": "海宁长安开元名都酒店开业",
+        "url": "https://www.meadin.com/jd/305011.html",
+        "publish_date": "",
+        "type": "media",
+        "authority": 1
+      }
+    ],
+    "credibility": null,
+    "lead_score": null,
+    "status": "待核实",
+    "remark": "来源：迈点网酒店投资栏目",
+    "created_at": "2026-12-01T14:27:37+08:00",
+    "updated_at": "2026-12-01T14:27:37+08:00",
+    "version": 1,
+    "publish_date": "",
+    "title": "海宁长安开元名都酒店开业",
+    "detail_url": "https://www.meadin.com/jd/305011.html"
+  },
+  {
+    "id": "",
+    "name": "总投资10亿元 烟台朱雀山生态旅游项目签约",
+    "name_en": "",
+    "brand": "行业媒体",
+    "group": "行业媒体",
+    "stage": "拟建",
+    "tier": "",
+    "chain_type": "",
+    "province": "",
+    "city": "烟台",
+    "district": "",
+    "address": "",
+    "rooms": null,
+    "investment_yi": null,
+    "building_area_wan": null,
+    "owner": "",
+    "operator": "",
+    "management_mode": "",
+    "expected_open": "",
+    "actual_open": "",
+    "milestones": [],
+    "tags": [
+      "采集"
+    ],
+    "sources": [
+      {
+        "title": "总投资10亿元 烟台朱雀山生态旅游项目签约",
+        "url": "https://www.meadin.com/wl/305007.html",
+        "publish_date": "",
+        "type": "media",
+        "authority": 1
+      }
+    ],
+    "credibility": null,
+    "lead_score": null,
+    "status": "待核实",
+    "remark": "来源：迈点网酒店投资栏目",
+    "created_at": "2026-12-01T14:27:37+08:00",
+    "updated_at": "2026-12-01T14:27:37+08:00",
+    "version": 1,
+    "publish_date": "",
+    "title": "总投资10亿元 烟台朱雀山生态旅游项目签约",
+    "detail_url": "https://www.meadin.com/wl/305007.html"
   }
 ]
