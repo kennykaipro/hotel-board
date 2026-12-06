@@ -10785,5 +10785,95 @@
     "publish_date": "",
     "title": "广州增城冯村村文旅项目正式签约",
     "detail_url": "https://www.meadin.com/wl/305160.html"
+  },
+  {
+    "id": "",
+    "name": "上海临港文商旅体签约12个项目",
+    "name_en": "",
+    "brand": "行业媒体",
+    "group": "行业媒体",
+    "stage": "拟建",
+    "tier": "",
+    "chain_type": "",
+    "province": "",
+    "city": "上海",
+    "district": "",
+    "address": "",
+    "rooms": null,
+    "investment_yi": null,
+    "building_area_wan": null,
+    "owner": "",
+    "operator": "",
+    "management_mode": "",
+    "expected_open": "",
+    "actual_open": "",
+    "milestones": [],
+    "tags": [
+      "采集"
+    ],
+    "sources": [
+      {
+        "title": "上海临港文商旅体签约12个项目",
+        "url": "https://www.meadin.com/wl/305216.html",
+        "publish_date": "",
+        "type": "media",
+        "authority": 1
+      }
+    ],
+    "credibility": null,
+    "lead_score": null,
+    "status": "待核实",
+    "remark": "来源：迈点网酒店投资栏目",
+    "created_at": "2026-12-07T06:39:16+08:00",
+    "updated_at": "2026-12-07T06:39:16+08:00",
+    "version": 1,
+    "publish_date": "",
+    "title": "上海临港文商旅体签约12个项目",
+    "detail_url": "https://www.meadin.com/wl/305216.html"
+  },
+  {
+    "id": "",
+    "name": "智元签约澳琴 机器人将试水酒店",
+    "name_en": "",
+    "brand": "行业媒体",
+    "group": "行业媒体",
+    "stage": "拟建",
+    "tier": "",
+    "chain_type": "",
+    "province": "",
+    "city": "",
+    "district": "",
+    "address": "",
+    "rooms": null,
+    "investment_yi": null,
+    "building_area_wan": null,
+    "owner": "",
+    "operator": "",
+    "management_mode": "",
+    "expected_open": "",
+    "actual_open": "",
+    "milestones": [],
+    "tags": [
+      "采集"
+    ],
+    "sources": [
+      {
+        "title": "智元签约澳琴 机器人将试水酒店",
+        "url": "https://www.meadin.com/gyl/305212.html",
+        "publish_date": "",
+        "type": "media",
+        "authority": 1
+      }
+    ],
+    "credibility": null,
+    "lead_score": null,
+    "status": "待核实",
+    "remark": "来源：迈点网酒店投资栏目",
+    "created_at": "2026-12-07T06:39:16+08:00",
+    "updated_at": "2026-12-07T06:39:16+08:00",
+    "version": 1,
+    "publish_date": "",
+    "title": "智元签约澳琴 机器人将试水酒店",
+    "detail_url": "https://www.meadin.com/gyl/305212.html"
   }
 ]
