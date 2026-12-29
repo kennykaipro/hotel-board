@@ -15060,5 +15060,95 @@
     "publish_date": "",
     "title": "潍坊中海希尔顿酒店开业",
     "detail_url": "https://www.meadin.com/jd/306369.html"
+  },
+  {
+    "id": "",
+    "name": "潍坊中海希尔顿酒店开业 2026-12-28 希尔顿山东半岛布局再添一城。 酒管热点",
+    "name_en": "",
+    "brand": "行业媒体",
+    "group": "行业媒体",
+    "stage": "已开业",
+    "tier": "",
+    "chain_type": "",
+    "province": "",
+    "city": "潍坊",
+    "district": "",
+    "address": "",
+    "rooms": null,
+    "investment_yi": null,
+    "building_area_wan": null,
+    "owner": "",
+    "operator": "",
+    "management_mode": "",
+    "expected_open": "",
+    "actual_open": "",
+    "milestones": [],
+    "tags": [
+      "采集"
+    ],
+    "sources": [
+      {
+        "title": "潍坊中海希尔顿酒店开业 2026-12-28 希尔顿山东半岛布局再添一城。 酒管热点",
+        "url": "http://www.chmfe.com/sys-nd/7074.html",
+        "publish_date": "",
+        "type": "media",
+        "authority": 1
+      }
+    ],
+    "credibility": null,
+    "lead_score": null,
+    "status": "待核实",
+    "remark": "来源：酒管财经",
+    "created_at": "2026-12-29T08:25:37+08:00",
+    "updated_at": "2026-12-29T08:25:37+08:00",
+    "version": 1,
+    "publish_date": "",
+    "title": "潍坊中海希尔顿酒店开业 2026-12-28 希尔顿山东半岛布局再添一城。 酒管热点",
+    "detail_url": "http://www.chmfe.com/sys-nd/7074.html"
+  },
+  {
+    "id": "",
+    "name": "申迪集团上海度假区东南酒店开工，总建面约2万平方米 2026-12-28 规划约270间客房。 酒管热点",
+    "name_en": "",
+    "brand": "行业媒体",
+    "group": "行业媒体",
+    "stage": "在建",
+    "tier": "",
+    "chain_type": "",
+    "province": "",
+    "city": "上海",
+    "district": "",
+    "address": "",
+    "rooms": null,
+    "investment_yi": null,
+    "building_area_wan": null,
+    "owner": "",
+    "operator": "",
+    "management_mode": "",
+    "expected_open": "",
+    "actual_open": "",
+    "milestones": [],
+    "tags": [
+      "采集"
+    ],
+    "sources": [
+      {
+        "title": "申迪集团上海度假区东南酒店开工，总建面约2万平方米 2026-12-28 规划约270间客房。 酒管热点",
+        "url": "http://www.chmfe.com/sys-nd/7072.html",
+        "publish_date": "",
+        "type": "media",
+        "authority": 1
+      }
+    ],
+    "credibility": null,
+    "lead_score": null,
+    "status": "待核实",
+    "remark": "来源：酒管财经",
+    "created_at": "2026-12-29T08:25:37+08:00",
+    "updated_at": "2026-12-29T08:25:37+08:00",
+    "version": 1,
+    "publish_date": "",
+    "title": "申迪集团上海度假区东南酒店开工，总建面约2万平方米 2026-12-28 规划约270间客房。 酒管热点",
+    "detail_url": "http://www.chmfe.com/sys-nd/7072.html"
   }
 ]
