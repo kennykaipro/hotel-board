@@ -16095,5 +16095,50 @@
     "publish_date": "",
     "title": "江西首家星巴克非遗文旅店开业",
     "detail_url": "https://www.meadin.com/wl/306541.html"
+  },
+  {
+    "id": "",
+    "name": "万豪国际集团百年华诞之际于大中华区开启奢华新篇：北京北辰丽思卡尔顿酒店正式启幕",
+    "name_en": "",
+    "brand": "万豪国际",
+    "group": "万豪国际",
+    "stage": "已开业",
+    "tier": "",
+    "chain_type": "",
+    "province": "",
+    "city": "北京",
+    "district": "",
+    "address": "",
+    "rooms": null,
+    "investment_yi": null,
+    "building_area_wan": null,
+    "owner": "",
+    "operator": "",
+    "management_mode": "",
+    "expected_open": "",
+    "actual_open": "",
+    "milestones": [],
+    "tags": [
+      "采集"
+    ],
+    "sources": [
+      {
+        "title": "万豪国际集团百年华诞之际于大中华区开启奢华新篇：北京北辰丽思卡尔顿酒店正式启幕",
+        "url": "https://www.prnasia.com/story/562270-1.shtml",
+        "publish_date": "",
+        "type": "official_group",
+        "authority": 2
+      }
+    ],
+    "credibility": null,
+    "lead_score": null,
+    "status": "待核实",
+    "remark": "来源：万豪国际（美通社新闻室）",
+    "created_at": "2027-01-02T09:08:32+08:00",
+    "updated_at": "2027-01-02T09:08:32+08:00",
+    "version": 1,
+    "publish_date": "",
+    "title": "万豪国际集团百年华诞之际于大中华区开启奢华新篇：北京北辰丽思卡尔顿酒店正式启幕",
+    "detail_url": "https://www.prnasia.com/story/562270-1.shtml"
   }
 ]
